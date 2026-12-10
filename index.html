@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>akita.hub — Pixel 8a Custom ROM Database</title>
+  <meta name="description" content="A curated, liquid-glass database of custom ROMs for the Google Pixel 8a (akita): versions, screenshots, downloads and a full flashing guide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SVG filter used for the "liquid" refraction on glass surfaces (Chromium) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="liquid" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise" />
+      <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="28" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <!-- Ambient animated background -->
+  <div class="ambient" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="blob b4"></span>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Header / Nav -->
+  <header class="topbar">
+    <a class="brand glass" href="#roms" data-tab-link="roms">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M7 2h10a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H7Zm2.5 2.5h5a1.5 1.5 0 0 1 0 3h-5a1.5 1.5 0 0 1 0-3Z"/></svg>
+      </span>
+      <span>akita<b>.hub</b></span>
+    </a>
+
+    <nav class="tabs glass liquid" role="tablist" aria-label="Sections">
+      <span class="tab-lens" aria-hidden="true"></span>
+      <button class="tab active" role="tab" data-tab="roms" aria-selected="true">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg>
+        ROMs
+      </button>
+      <button class="tab" role="tab" data-tab="guide" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+        Flash Guide
+      </button>
+      <button class="tab" role="tab" data-tab="faq" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 14a1.25 1.25 0 1 0 0 2.5A1.25 1.25 0 0 0 12 16Zm0-10a4 4 0 0 0-4 4h2a2 2 0 1 1 3 1.73c-1.2.7-2 1.5-2 3.27h2c0-1 .4-1.4 1-1.75A4 4 0 0 0 12 6Z"/></svg>
+        FAQ
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="icon-pill glass" id="theme-toggle" type="button" aria-label="Switch glass theme" title="Toggle Obsidian / Frost glass">
+        <svg class="ic-sun" viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5h1v3h-2V2h1Zm0 17h1v3h-2v-3h1ZM4.22 5.64l1.42-1.42 2.12 2.12-1.42 1.42-2.12-2.12Zm12.02 12.02 1.42-1.42 2.12 2.12-1.42 1.42-2.12-2.12ZM2 12v-1h3v2H2v-1Zm17 0v-1h3v2h-3v-1ZM5.64 19.78l-1.42-1.42 2.12-2.12 1.42 1.42-2.12 2.12Zm12.02-12.02-1.42-1.42 2.12-2.12 1.42 1.42-2.12 2.12Z"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      </button>
+      <div class="device-wrap">
+        <button class="device-pill glass" id="device-btn" type="button" aria-expanded="false" aria-controls="device-popover">
+          <span class="dot"></span> Pixel 8a · <code>akita</code>
+        </button>
+        <div class="device-popover glass" id="device-popover" hidden>
+          <div class="dp-head">
+            <strong>Google Pixel 8a</strong>
+            <button class="copy" data-copy="akita" type="button">Copy codename</button>
+          </div>
+          <dl class="dp-grid">
+            <div><dt>Codename</dt><dd><code>akita</code></dd></div>
+            <div><dt>Chipset</dt><dd>Google Tensor G3</dd></div>
+            <div><dt>Partitions</dt><dd>Virtual A/B</dd></div>
+            <div><dt>Recovery</dt><dd><code>vendor_boot</code></dd></div>
+            <div><dt>RAM / Display</dt><dd>8 GB · 6.1" 120Hz</dd></div>
+            <div><dt>Unlock</dt><dd><code>fastboot flashing unlock</code></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= ROMS TAB ================= -->
+    <section id="tab-roms" class="tab-panel active" role="tabpanel">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow glass">Tensor G3 · 6.1" Actua 120Hz · 8 GB RAM</span>
+          <h1>Every custom ROM for the <span class="grad">Pixel&nbsp;8a</span>, in one place.</h1>
+          <p class="lead">A curated, hand-checked collection of aftermarket firmware for <code>akita</code> — current rolling versions, screenshots, and direct links to official downloads.</p>
+          <div class="hero-actions">
+            <a href="#grid" class="btn btn-primary">Browse ROMs
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 16.5 5 9.5l1.4-1.4 5.6 5.6 5.6-5.6L19 9.5l-7 7Z"/></svg>
+            </a>
+            <button class="btn btn-glass" data-tab-link="guide" type="button">How to flash
+              <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat glass"><span class="stat-num" id="stat-total">0</span><span class="stat-label">ROMs tracked</span></div>
+          <div class="stat glass"><span class="stat-num" id="stat-a17">0</span><span class="stat-label">on Android 17</span></div>
+          <div class="stat glass"><span class="stat-num" id="stat-active">0</span><span class="stat-label">actively maintained</span></div>
+          <div class="stat glass"><span class="stat-num">Dec&nbsp;'26</span><span class="stat-label">last checked</span></div>
+        </div>
+      </div>
+
+      <div class="toolbar glass" id="grid">
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
+          <input id="search" type="search" placeholder="Search ROMs, features, maintainers…" autocomplete="off" />
+          <kbd>/</kbd>
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="Filters">
+          <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="a17" type="button">Android 17</button>
+          <button class="chip" data-filter="a16" type="button">Android 16</button>
+          <button class="chip" data-filter="privacy" type="button">Privacy</button>
+          <button class="chip" data-filter="custom" type="button">Customization</button>
+          <button class="chip" data-filter="relockable" type="button">Relockable</button>
+          <button class="chip" data-filter="gapps" type="button">GApps</button>
+          <button class="chip" data-filter="active" type="button">Active only</button>
+        </div>
+        <label class="sort">
+          <span>Sort</span>
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="name">Name A–Z</option>
+            <option value="android">Android version</option>
+            <option value="updated">Recently updated</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="results-bar" id="results-bar" hidden>
+        <span id="results-count"></span>
+        <button class="link-btn" id="clear-filters" type="button">Clear filters</button>
+      </div>
+
+      <div class="grid" id="rom-grid" aria-live="polite"></div>
+      <p class="empty glass" id="empty" hidden>No ROMs match your filters. Try clearing the search or picking another tag.</p>
+    </section>
+
+    <!-- ================= GUIDE TAB ================= -->
+    <section id="tab-guide" class="tab-panel" role="tabpanel">
+      <div class="guide-head">
+        <span class="eyebrow glass">Step-by-step · ~30 minutes</span>
+        <h1>How to flash a custom ROM on the <span class="grad">Pixel&nbsp;8a</span></h1>
+        <p class="lead">The universal recovery-sideload method used by LineageOS, crDroid, Evolution X, RisingOS, Infinity X, /e/OS and most other <code>akita</code> ROMs. Privacy OSes like GrapheneOS, CalyxOS and iodéOS use a browser-based installer — see <a href="#webinstall" class="inline-link">the web-installer path</a>.</p>
+      </div>
+
+      <div class="callout warn glass">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M1 21 12 2l11 19H1Zm11-3a1.25 1.25 0 1 0 0-2.5A1.25 1.25 0 0 0 12 18Zm-1-4h2V9h-2v5Z"/></svg>
+        <div>
+          <strong>This will erase everything on your phone.</strong>
+          Unlocking the bootloader triggers a full factory reset. Back up photos, 2FA codes, chats and app data first. Carrier-locked units (e.g. some Verizon models) with a greyed-out <em>OEM unlocking</em> toggle cannot be unlocked. You flash at your own risk.
+        </div>
+      </div>
+
+      <div class="guide-layout">
+        <aside class="toc glass">
+          <h4>On this page</h4>
+          <ol id="toc"></ol>
+          <div class="toc-progress"><span id="toc-bar"></span></div>
+          <p class="toc-hint">Tick off steps as you go — progress is saved in your browser.</p>
+          <button class="btn btn-glass btn-sm" id="reset-progress" type="button">Reset progress</button>
+        </aside>
+
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ TAB ================= -->
+    <section id="tab-faq" class="tab-panel" role="tabpanel">
+      <div class="guide-head">
+        <span class="eyebrow glass">Troubleshooting</span>
+        <h1>Questions &amp; <span class="grad">fixes</span></h1>
+        <p class="lead">Common problems when flashing <code>akita</code>, and how to get out of them.</p>
+      </div>
+      <div class="faq" id="faq"></div>
+    </section>
+  </main>
+
+  <footer class="footer glass">
+    <div>
+      <strong>akita.hub</strong> — an unofficial community index for Google Pixel 8a (<code>akita</code>). Not affiliated with Google or any ROM project. All trademarks belong to their owners.
+    </div>
+    <div class="muted">Versions last checked 10 Dec 2026. Screenshots are representative UI previews — always read the maintainer's installation notes before flashing.</div>
+  </footer>
+
+  <!-- ROM Details Modal -->
+  <div class="modal" id="rom-modal" role="dialog" aria-modal="true" aria-labelledby="rm-title" hidden>
+    <div class="modal-sheet glass" id="rm-sheet">
+      <button class="modal-close glass" id="rm-close" type="button" aria-label="Close details">✕</button>
+      <div class="modal-body" id="rm-body"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close glass" type="button" aria-label="Close">✕</button>
+    <button class="lb-nav lb-prev glass" type="button" aria-label="Previous">‹</button>
+    <figure class="lb-figure">
+      <img id="lb-img" alt="" />
+      <figcaption id="lb-cap" class="glass"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next glass" type="button" aria-label="Next">›</button>
+  </div>
+
+  <div class="toast glass" id="toast" role="status"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
